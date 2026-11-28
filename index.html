@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05080f">
+<title>AM SERVICE | Riparime • Asistencë Online • Tutorialë</title>
+<style>
+:root{--blue:#087df5;--blue2:#0059c9;--bg:#05080f;--panel:#101827;--muted:#aab5c5;--white:#f7f9fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+header{position:sticky;top:0;z-index:10;background:#05080feF;border-bottom:1px solid #1b2a40;backdrop-filter:blur(12px)}
+.nav{max-width:1150px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:900;letter-spacing:1px;font-size:23px}.brand span{color:var(--blue)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}nav a{font-size:14px;color:#d5deeb}nav a:hover{color:#48a0ff}
+.btn{border:0;border-radius:10px;padding:13px 18px;background:var(--blue);color:white;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn:hover{background:var(--blue2)}.btn.secondary{background:#1b293c;border:1px solid #33465f}.btn.outline{background:transparent;border:1px solid var(--blue);color:#69b0ff}
+.hero{max-width:1150px;margin:auto;padding:48px 22px 35px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;min-height:510px}
+.hero-logo{width:100%;max-width:650px;border-radius:14px;display:block;margin:auto;background:#000;border:1px solid #1d2d44;box-shadow:0 15px 40px #000a}
+.eyebrow{color:#54a7ff;font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.03;margin:13px 0}h1 span{color:var(--blue)}
+.lead{color:#b8c4d4;line-height:1.75;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.section{max-width:1150px;margin:auto;padding:55px 22px}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font-size:34px;margin:9px 0}.section-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service{background:linear-gradient(145deg,#121e30,#0b111c);border:1px solid #24354c;border-radius:16px;padding:24px;min-height:150px;transition:.2s}
+.service:hover{border-color:var(--blue);transform:translateY(-3px)}
+.service .symbol{font-size:28px}.service h3{margin:15px 0 8px}.service p{color:var(--muted);line-height:1.6;margin:0}
 
+/* PRODUKTE NË SHITJE */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.product-card{background:linear-gradient(145deg,#121e30,#0b111c);border:1px solid #24354c;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.product-card:hover{border-color:var(--blue);transform:translateY(-3px)}
+.product-imgs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#070c14;padding:6px}
+.product-imgs.single{grid-template-columns:1fr}
+.product-imgs img{width:100%;height:190px;object-fit:cover;border-radius:10px;cursor:pointer;transition:.2s}
+.product-imgs img:hover{opacity:.88}
+.product-body{padding:20px;display:flex;flex-direction:column;flex:1;gap:10px}
+.product-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.product-title{font-size:18px;font-weight:800;margin:0}
+.product-price{background:#087df522;color:#54a7ff;border:1px solid #087df555;padding:5px 10px;border-radius:8px;font-weight:800;font-size:14px;white-space:nowrap}
+.product-desc{color:var(--muted);font-size:14px;line-height:1.6;margin:0;flex:1}
+.product-specs{font-size:12px;color:#8fa3bd;background:#080f1a;padding:10px;border-radius:8px;border:1px solid #1d2d44;line-height:1.5}
+
+.form-wrap{max-width:760px;margin:auto;background:var(--panel);border:1px solid #273950;border-radius:18px;padding:26px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}
+label{font-size:14px;color:#dbe5f2;font-weight:700}input,textarea,select{width:100%;background:#080f1a;border:1px solid #30445d;border-radius:9px;padding:13px;color:white;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}textarea{min-height:100px;resize:vertical}
+.send-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hint{font-size:12px;color:#91a0b4;line-height:1.5;margin-top:12px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.contact{background:#101827;border:1px solid #273950;border-radius:14px;padding:20px;text-align:center}.contact strong{display:block;margin:9px 0}.contact p{color:var(--muted);overflow-wrap:anywhere;margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gallery img{width:100%;height:210px;object-fit:cover;border-radius:12px;border:1px solid #293b52}
+footer{border-top:1px solid #1d2a3b;text-align:center;padding:28px 18px;color:#9eacbd;line-height:1.8}footer b{color:white}
+.admin-fab{position:fixed;right:17px;bottom:17px;z-index:20;border-radius:50%;width:50px;height:50px;padding:0;font-size:20px;box-shadow:0 8px 30px #0008}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;overflow:auto;padding:25px 12px}.modal.open{display:block}.admin{max-width:850px;margin:25px auto;background:#101827;border:1px solid #33465f;border-radius:16px;padding:22px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin h2{margin:0}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.admin-tabs button{background:#1b293c;color:white;border:1px solid #33465f;padding:9px 12px;border-radius:8px;cursor:pointer}.admin-tabs button.active{background:var(--blue)}
+.admin-panel{display:none}.admin-panel.active{display:block}.admin-panel .field{margin:12px 0}.admin-list{display:flex;flex-direction:column;gap:9px}.admin-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#0a1220;padding:12px;border-radius:9px}.danger{background:#a72d3b}.small{padding:8px 11px;font-size:13px}.login{max-width:390px;margin:45px auto}.notice{color:#8dbfff;font-size:13px;line-height:1.5}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px;min-height:auto}.hero-logo{max-width:480px}.cards,.contact-grid,.gallery{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}nav{gap:10px}nav a{font-size:12px}.brand{font-size:19px}}
+@media(max-width:480px){.cards,.contact-grid,.gallery,.products-grid{grid-template-columns:1fr}.nav{padding:12px}.nav nav{justify-content:flex-end}.hero{padding-left:16px;padding-right:16px}.section{padding:42px 16px}.form-wrap{padding:17px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+<a class="brand" href="#">AM <span>SERVICE</span></a>
+<nav>
+<a href="#sherbimet">Shërbimet</a>
+<a href="#produktet">Produkte në shitje</a>
+<a href="#kerkesa">Bëj kërkesë</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+</div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+<div>
+<div class="eyebrow">Riparime • Asistencë Online • Tutorialë</div>
+<h1 id="heroTitle">AM <span>SERVICE</span></h1>
+<p class="lead" id="heroText">Riparime, asistencë online dhe tutorialë për pajisjet tuaja. Na shkruani problemin dhe ne do t'ju kontaktojmë menjëherë.</p>
+<div class="hero-actions">
+<a class="btn" href="#kerkesa">Kërko shërbim</a>
+<a class="btn secondary" href="#produktet">Shiko produktet</a>
+<a class="btn outline" id="heroWa" href="https://wa.me/355682641076" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+</div>
+<div>
+<img class="hero-logo" id="mainLogo" alt="AM SERVICE Logo" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23000000'/%3E%3Cpath d='M165 245 L288 85 L410 245 L362 245 L288 145 L213 245 Z' fill='%23ffffff'/%3E%3Cpath d='M370 245 L370 85 L415 85 L482 175 L549 85 L594 85 L594 245 L548 245 L548 152 L482 238 L416 152 L416 245 Z' fill='%23087df5'/%3E%3Cpath d='M222 238 Q420 95 675 122 Q435 128 222 238 Z' fill='%23087df5' stroke='%23000000' stroke-width='6'/%3E%3Ctext x='400' y='330' font-family='Arial Black, Arial, sans-serif' font-weight='900' font-size='84' text-anchor='middle' letter-spacing='3'%3E%3Ctspan fill='%23ffffff'%3EAM %3C/tspan%3E%3Ctspan fill='%23087df5'%3ESERVICE%3C/tspan%3E%3C/text%3E%3Crect x='25' y='362' width='85' height='5' fill='%23087df5'/%3E%3Ctext x='400' y='370' font-family='Arial, sans-serif' font-weight='700' font-size='18' fill='%23ffffff' text-anchor='middle' letter-spacing='5'%3ERIPARIME • ASISTENCË ONLINE • TUTORIALË%3C/text%3E%3Crect x='690' y='362' width='85' height='5' fill='%23087df5'/%3E%3C/svg%3E">
+</div>
+</section>
+
+<!-- SHËRBIMET -->
+<section class="section" id="sherbimet">
+<div class="section-head">
+<div class="eyebrow">Çfarë ofrojmë</div>
+<h2>Shërbimet tona</h2>
+<p>
