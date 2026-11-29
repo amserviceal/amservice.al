@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="sq"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Paneli – AM Service AL</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#05070b;color:#f2f5fa;margin:0;line-height:1.5}
+.w{width:min(760px,92%);margin:auto;padding:24px 0 60px}
+h1{font-size:1.4rem}h2{font-size:1.15rem;margin:30px 0 12px}
+.box{background:#0d121b;border:1px solid #1c2736;border-radius:10px;padding:18px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+input,textarea{width:100%;box-sizing:border-box;background:#070a10;color:#f2f5fa;border:1px solid #2a384d;border-radius:7px;padding:11px;font:inherit}
+button{background:#1a7dff;color:#fff;border:0;border-radius:7px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.5}
+button.del{background:#c0392b;margin:0;padding:8px 14px}
+.row{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.row img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.row div{flex:1}.row small{color:#9aa7ba}
+.msg{background:#10304f;border:1px solid #1a7dff;padding:10px 14px;border-radius:8px;margin:14px 0}
+.hidden{display:none}a{color:#6db0ff}
+</style></head><body><div class="w">
+<h1>Paneli i administrimit – AM Service AL</h1>
+<div id="msg" class="msg hidden" role="status"></div>
+
+<form id="login" class="box"><label for="pw">Fjalëkalimi</label><input id="pw" type="password" required autofocus><button>Hyr</button></form>
+
+<div id="app" class="hidden">
+<p><a href="/" target="_blank">Shiko faqen</a> · <a href="#" id="out">Dil</a></p>
+<h2>Produkte</h2><div id="plist"></div>
+<form id="addp" class="box"><strong>Shto produkt</strong>
+<label for="pt">Emri</label><input id="pt" required maxlength="80">
+<label for="px">Përshkrimi</label><textarea id="px" maxlength="400"></textarea>
+<label for="pp">Çmimi (opsional, p.sh. 1500 Lekë)</label><input id="pp" maxlength="40">
+<label for="pi">Foto</label><input id="pi" type="file" accept="image/*">
+<button>Shto produktin</button></form>
+<h2>Shërbime</h2><div id="slist"></div>
+<form id="adds" class="box"><strong>Shto shërbim</strong>
+<label for="st">Emri</label><input id="st" required maxlength="80">
+<label for="sx">Përshkrimi</label><textarea id="sx" maxlength="300"></textarea>
+<button>Shto shërbimin</button></form>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+let token=sessionStorage.getItem('amtoken')||'';
+function say(t){const m=$('msg');m.textContent=t;m.classList.toggle('hidden',!t)}
+function mk(tag,txt){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n}
+async function api(path,body){
+  const r=await fetch('/api'+path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&path!=='/login'){logout();}
+  if(!r.ok)throw new Error(j.error||'Gabim');
+  return j;
+}
+function logout(){token='';sessionStorage.removeItem('amtoken');$('app').classList.add('hidden');$('login').classList.remove('hidden')}
+function row(item,type,sub,img){
+  const d=mk('div');d.className='box row';
+  if(img){const i=mk('img');i.src=img;i.alt='';d.append(i)}
+  const t=mk('div');const s=mk('strong',item.title);const sm=mk('small',sub);t.append(s,mk('br'),sm);d.append(t);
+  const b=mk('button','Hiq');b.className='del';
+  b.onclick=async()=>{if(!confirm('Ta heq?'))return;try{render(await api('/delete',{type,id:item.id}));say('U hoq.')}catch(e){say(e.message)}};
+  d.append(b);return d;
+}
+function render(d){
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');
+  $('plist').replaceChildren(...d.products.map(p=>row(p,'product',[p.text,p.price].filter(Boolean).join(' · '),p.image)));
+  $('slist').replaceChildren(...d.services.map(s=>row(s,'service',s.text)));
+}
+async function start(){
+  try{const r=await fetch('/api/data');render(await r.json())}catch(e){say('Nuk u ngarkua.')}
+}
+$('login').onsubmit=async e=>{e.preventDefault();try{const j=await api('/login',{password:$('pw').value});token=j.token;sessionStorage.setItem('amtoken',token);say('');start()}catch(err){say(err.message)}};
+$('out').onclick=e=>{e.preventDefault();logout()};
+function resize(file){return new Promise((res,rej)=>{
+  const img=new Image();const u=URL.createObjectURL(file);
+  img.onload=()=>{const m=1000,k=Math.min(1,m/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};
+  img.onerror=()=>rej(new Error('Foto nuk u lexua.'));img.src=u})}
+$('addp').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+  try{const f=$('pi').files[0];const image=f?await resize(f):'';
+    render(await api('/product',{title:$('pt').value,text:$('px').value,price:$('pp').value,image}));e.target.reset();say('Produkti u shtua.')}
+  catch(err){say(err.message)}b.disabled=false};
+$('adds').onsubmit=async e=>{e.preventDefault();
+  try{render(await api('/service',{title:$('st').value,text:$('sx').value}));e.target.reset();say('Shërbimi u shtua.')}catch(err){say(err.message)}};
+if(token)start();
+</script></body></html>
