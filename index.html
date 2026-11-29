@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AM Service AL – Riparime, Asistencë Online, Instalime</title>
+<meta name="description" content="AM Service AL: riparime kompjuterash, asistencë në distancë, instalim sistemi dhe Office, produkte.">
+<style>
+:root{--bg:#05070b;--panel:#0d121b;--line:#1c2736;--blue:#1a7dff;--text:#f2f5fa;--muted:#9aa7ba}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1080px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(5,7,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav img{height:38px}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.95rem;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+.hero{padding:56px 0 64px;text-align:center}
+.hero img{width:min(520px,90%);margin:0 auto 28px}
+.hero h1{font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.2;max-width:18em;margin:0 auto 14px}
+.hero p{color:var(--muted);max-width:34em;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;padding:13px 26px;border-radius:8px;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{background:#3d92ff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);margin-left:8px}
+.btn.ghost:hover{border-color:var(--blue)}
+:focus-visible{outline:2px solid #6db0ff;outline-offset:2px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:30px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.service{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:22px}
+.service h3{font-size:1.1rem;margin-bottom:6px}
+.service p{color:var(--muted);font-size:.95rem}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.product img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.product div{padding:18px}
+.product h3{margin-bottom:4px}
+.product p{color:var(--muted);font-size:.93rem;margin-bottom:12px}
+.product a{color:#6db0ff;font-weight:600}
+form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px;max-width:620px}
+label{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
+label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;background:#070a10;color:var(--text);border:1px solid #2a384d;border-radius:7px;padding:12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+textarea{min-height:110px;resize:vertical}
+form .btn{margin-top:22px;width:100%}
+.note{color:var(--muted);font-size:.85rem;margin-top:10px}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.contacts a{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:block}
+.contacts a:hover{border-color:var(--blue)}
+.contacts span{display:block;color:var(--muted);font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:.9rem}
+footer strong{color:var(--text);display:block;margin-bottom:4px}
+@media(max-width:640px){nav ul{display:none}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a href="#top"><img src="logo.png" alt="AM Service AL"></a>
+<ul><li><a href="#sherbimet">Shërbimet</a></li><li><a href="#produkte">Produkte</a></li><li><a href="#kerko">Kërko shërbim</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+</nav></div></header>
 
+<main id="top">
+<div class="hero"><div class="wrap">
+<img src="logo.png" alt="AM Service AL – Riparime, Asistencë Online, Tutoriale">
+<h1>Një hap afër zgjidhjes së problemit tuaj</h1>
+<p>Riparime kompjuterash, asistencë në distancë dhe instalime sistemi e Office. Na shkruani dhe ju përgjigjemi shpejt.</p>
+<a class="btn" href="#kerko">Kërko shërbim</a><a class="btn ghost" href="#produkte">Shiko produktet</a>
+</div></div>
+
+<section id="sherbimet"><div class="wrap">
+<h2>Shërbimet tona</h2><p class="sub">Çfarë mund të bëjmë për ju.</p>
+<div class="services" id="services"></div></div></section>
+
+<section id="produkte"><div class="wrap">
+<h2>Produkte në shitje</h2><p class="sub">Pyetni për çmimin dhe disponueshmërinë.</p>
+<div class="products" id="products"></div></div></section>
+
+<section id="kerko"><div class="wrap">
+<h2>Kërko shërbim</h2><p class="sub">Plotësoni formularin dhe kërkesa hapet te WhatsApp për ta dërguar.</p>
+<form id="f">
+<label for="sh">Çfarë shërbimi dëshironi?</label>
+<select id="sh" required>
+<option value="">Zgjidh shërbimin</option>
+<option>Asistencë në distancë</option>
+<option>Riparim</option>
+<option>Instalim sistemi</option>
+<option>Instalim Office</option>
+<option>Produkte</option>
+</select>
+<label for="em">Emër Mbiemër</label>
+<input id="em" type="text" autocomplete="name" required>
+<label for="tel">Numri i telefonit</label>
+<input id="tel" type="tel" autocomplete="tel" required>
+<label for="llo">Lloji i pajisjes</label>
+<input id="llo" type="text" placeholder="p.sh. laptop HP, PC desktop, telefon" required>
+<label for="def">Defekti</label>
+<textarea id="def" placeholder="Përshkruani shkurt problemin" required></textarea>
+<button class="btn" type="submit">Dërgo në WhatsApp</button>
+<p class="note">Do të hapet WhatsApp me mesazhin e gatshëm; ju vetëm e dërgoni.</p>
+</form></div></section>
+
+<section id="kontakt"><div class="wrap">
+<h2>Kontakt</h2><p class="sub">Një hap afër zgjidhjes së problemit tuaj.</p>
+<div class="contacts">
+<a href="https://wa.me/355684443330" target="_blank" rel="noopener"><span>WhatsApp</span>068 444 3330</a>
+<a href="mailto:am.service.al@gmail.com"><span>Email</span>am.service.al@gmail.com</a>
+<a href="https://www.tiktok.com/@am.service.al" target="_blank" rel="noopener"><span>TikTok</span>@am.service.al</a>
+<a href="https://www.instagram.com/amservice.al" target="_blank" rel="noopener"><span>Instagram</span>@amservice.al</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><strong>AM SERVICE AL</strong>Riparime, asistencë online, tutoriale<br>© <span id="y"></span> AM Service AL</div></footer>
+
+<script>
+
+const WA='355684443330';
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function render(d){
+  const s=document.getElementById('services');s.replaceChildren();
+  d.services.forEach(x=>{const c=el('div','service');c.append(el('h3',null,x.title),el('p',null,x.text));s.append(c)});
+  const p=document.getElementById('products');p.replaceChildren();
+  if(!d.products.length){p.append(el('p','sub','Aktualisht nuk ka produkte.'))}
+  d.products.forEach(x=>{
+    const a=el('article','product');
+    if(x.image){const i=el('img');i.src=x.image;i.alt=x.title;i.loading='lazy';a.append(i)}
+    const b=el('div');b.append(el('h3',null,x.title),el('p',null,x.text));
+    if(x.price){const pp=el('p');pp.append(el('strong',null,x.price));b.append(pp)}
+    const l=el('a',null,'Pyet në WhatsApp');
+    l.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Përshëndetje, më intereson: '+x.title);
+    l.target='_blank';l.rel='noopener';b.append(l);a.append(b);p.append(a)});
+}
+fetch('/api/data').then(r=>r.json()).then(render).catch(()=>{document.getElementById('services').textContent='Nuk u ngarkua. Provo përsëri.'});
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim()};
+  var msg='Përshëndetje, dua të kërkoj shërbim nga AM Service AL.\n\n'+
+    'Shërbimi: '+v('sh')+'\nEmër Mbiemër: '+v('em')+'\nTelefoni: '+v('tel')+
+    '\nLloji i pajisjes: '+v('llo')+'\nDefekti: '+v('def');
+  window.open('https://wa.me/355684443330?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>
