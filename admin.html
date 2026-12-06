@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="sq"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Paneli – AM TECH</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f6f7f9;color:#101828;margin:0;line-height:1.5}
+.w{width:min(820px,94%);margin:auto;padding:20px 0 70px}h1{font-size:1.35rem}h2{font-size:1.1rem;margin:22px 0 10px}
+.box{background:#fff;border:1px solid #e5e8ee;border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:.85rem;margin:10px 0 4px}
+input,textarea,select{width:100%;background:#f9fafc;color:#101828;border:1px solid #d8dde6;border-radius:8px;padding:10px;font:inherit}
+button{background:#1769e0;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.del{background:#d92d20}button.alt{background:#fff;color:#101828;border:1px solid #d8dde6}button:disabled{opacity:.5}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tabs button{background:#fff;color:#101828;border:1px solid #d8dde6}.tabs button.on{background:#101828;color:#fff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts{display:flex;gap:8px;margin-top:10px}
+.pi{display:flex;gap:10px;align-items:center}.pi img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.msg{background:#e8f0fd;border:1px solid #1769e0;padding:9px 13px;border-radius:8px;margin:10px 0}.hidden{display:none}a{color:#1769e0}
+@media(max-width:560px){.g{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<h1>Paneli i administrimit – AM TECH</h1><div id="msg" class="msg hidden" role="status"></div>
+<form id="login" class="box"><label for="pw">Fjalëkalimi</label><input id="pw" type="password" required autofocus><div class="acts"><button>Hyr</button></div></form>
+<div id="app" class="hidden">
+<p><a href="/" target="_blank">Shiko faqen</a> · <a href="#" id="out">Dil</a></p>
+<div class="tabs" id="tabs"></div><div id="view"></div></div></div>
+<script>
+var $=function(i){return document.getElementById(i)},token=sessionStorage.getItem('amtoken')||'',D=null,tab='Produkte';
+function say(t){$('msg').textContent=t;$('msg').classList.toggle('hidden',!t)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
+async function call(path,body){var r=await fetch('/api'+path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});var j=await r.json().catch(function(){return{}});
+  if(r.status===401&&path!=='/login')logout();if(!r.ok)throw new Error(j.error||'Gabim');return j}
+async function op(o,msg){try{D=await call('/admin',o);say(msg||'U ruajt.');draw()}catch(e){say(e.message)}}
+function logout(){token='';sessionStorage.removeItem('amtoken');$('app').classList.add('hidden');$('login').classList.remove('hidden')}
+function field(l,v,t){var w=el('div');var lb=el('label',null,l),i=t==='area'?el('textarea'):el('input');i.value=v||'';w.append(lb,i);w.i=i;return w}
+function resize(f,type){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL(type,.85))};im.onerror=function(){rej(new Error('Foto nuk u lexua.'))};im.src=u})}
+function catSel(v){var s=el('select');s.append(new Option('Pa kategori',''));D.categories.forEach(function(c){s.append(new Option(c,c))});s.value=v||'';return s}
+function fileIn(){var i=el('input');i.type='file';i.accept='image/*';return i}
+function draw(){
+  var t=$('tabs');t.replaceChildren();['Produkte','Shërbime','Kategori','Cilësime'].forEach(function(n){var b=el('button',n===tab?'on':'',n);b.onclick=function(){tab=n;draw()};t.append(b)});
+  var v=$('view');v.replaceChildren();$('login').classList.add('hidden');$('app').classList.remove('hidden');
+  if(tab==='Produkte'){
+    D.products.forEach(function(p){var b=el('div','box'),h=el('div','pi');if(p.image){var im=el('img');im.src=p.image;im.alt='';h.append(im)}h.append(el('strong',null,p.title));b.append(h);
+      var g=el('div','g'),t1=field('Emri',p.title),pr=field('Çmimi (p.sh. 1500 Lekë)',p.price),ds=field('Përshkrimi',p.text),cw=el('div'),cs=catSel(p.category),fi=fileIn();
+      cw.append(el('label',null,'Kategoria'),cs);var fw=el('div');fw.append(el('label',null,'Foto e re (opsionale)'),fi);
+      g.append(t1,pr,cw,fw);b.append(g,ds);var a=el('div','acts'),sv=el('button',null,'Ruaj'),dl=el('button','del','Hiq');
+      sv.onclick=async function(){sv.disabled=true;try{var im2=fi.files[0]?await resize(fi.files[0],'image/jpeg'):'';await op({op:'updateProduct',id:p.id,title:t1.i.value,price:pr.i.value,text:ds.i.value,category:cs.value,image:im2})}catch(e){say(e.message)}sv.disabled=false};
+      dl.onclick=function(){if(confirm('Ta heq produktin?'))op({op:'delProduct',id:p.id},'U hoq.')};a.append(sv,dl);b.append(a);v.append(b)});
+    var f=el('div','box');f.append(el('strong',null,'Shto produkt'));var n=field('Emri'),pr2=field('Çmimi'),d2=field('Përshkrimi','', 'area'),cw2=el('div'),c2=catSel(''),fi2=fileIn();
+    cw2.append(el('label',null,'Kategoria'),c2);var fw2=el('div');fw2.append(el('label',null,'Foto'),fi2);
+    var g2=el('div','g');g2.append(n,pr2,cw2,fw2);f.append(g2,d2);var ad=el('button',null,'Shto produktin');ad.style.marginTop='10px';
+    ad.onclick=async function(){ad.disabled=true;try{var im3=fi2.files[0]?await resize(fi2.files[0],'image/jpeg'):'';await op({op:'addProduct',title:n.i.value,price:pr2.i.value,text:d2.i.value,category:c2.value,image:im3},'Produkti u shtua.')}catch(e){say(e.message)}ad.disabled=false};f.append(ad);v.append(f);
+  }else if(tab==='Shërbime'){
+    D.services.forEach(function(s){var b=el('div','box'),t1=field('Emri',s.title),d1=field('Përshkrimi',s.text,'area');b.append(t1,d1);var a=el('div','acts'),sv=el('button',null,'Ruaj'),dl=el('button','del','Hiq');
+      sv.onclick=function(){op({op:'updateService',id:s.id,title:t1.i.value,text:d1.i.value})};dl.onclick=function(){if(confirm('Ta heq shërbimin?'))op({op:'delService',id:s.id},'U hoq.')};a.append(sv,dl);b.append(a);v.append(b)});
+    var f=el('div','box');f.append(el('strong',null,'Shto shërbim'));var n=field('Emri'),d2=field('Përshkrimi','','area');f.append(n,d2);var ad=el('button',null,'Shto shërbimin');ad.style.marginTop='10px';
+    ad.onclick=function(){op({op:'addService',title:n.i.value,text:d2.i.value},'Shërbimi u shtua.')};f.append(ad);v.append(f);
+  }else if(tab==='Kategori'){
+    D.categories.forEach(function(c){var b=el('div','box');b.style.display='flex';b.style.justifyContent='space-between';b.append(el('span',null,c));var dl=el('button','del','Hiq');dl.onclick=function(){if(confirm('Ta heq kategorinë? Produktet mbeten pa kategori.'))op({op:'delCategory',name:c},'U hoq.')};b.append(dl);v.append(b)});
+    var f=el('div','box'),n=field('Kategori e re');f.append(n);var ad=el('button',null,'Shto');ad.style.marginTop='10px';ad.onclick=function(){op({op:'addCategory',name:n.i.value},'Kategoria u shtua.')};f.append(ad);v.append(f);
+  }else{
+    var s=D.settings,f=el('div','box'),F={};
+    [['name','Emri i faqes'],['tagline','Slogani'],['whatsapp','WhatsApp (p.sh. 0693721237)'],['phone','Telefoni'],['email','Email'],['tiktok','TikTok (pa @)'],['instagram','Instagram (pa @)']].forEach(function(x){F[x[0]]=field(x[1],s[x[0]]);f.append(F[x[0]])});
+    f.append(el('label',null,'Logo e re (opsionale, e zëvendëson emrin)'));var li=fileIn();f.append(li);
+    if(s.logo){var im=el('img');im.src=s.logo;im.alt='';im.style.cssText='height:50px;margin-top:10px;background:#000;border-radius:8px;padding:4px';f.append(im)}
+    var a=el('div','acts'),sv=el('button',null,'Ruaj cilësimet');a.append(sv);
+    if(s.logo){var rl=el('button','alt','Hiq logon');rl.onclick=function(){op({op:'settings',removeLogo:true},'Logoja u hoq.')};a.append(rl)}
+    sv.onclick=async function(){sv.disabled=true;try{var o={op:'settings'};for(var k in F)o[k]=F[k].i.value;if(li.files[0])o.logo=await resize(li.files[0],'image/png');await op(o,'Cilësimet u ruajtën.')}catch(e){say(e.message)}sv.disabled=false};
+    f.append(a);v.append(f);
+  }
+}
+async function start(){try{D=await (await fetch('/api/data')).json();draw()}catch(e){say('Nuk u ngarkua.')}}
+$('login').onsubmit=async function(e){e.preventDefault();try{var j=await call('/login',{password:$('pw').value});token=j.token;sessionStorage.setItem('amtoken',token);say('');start()}catch(err){say(err.message)}};
+$('out').onclick=function(e){e.preventDefault();logout()};
+if(token)start();
+</script></body></html>
